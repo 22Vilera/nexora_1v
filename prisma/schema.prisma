@@ -2,11 +2,12 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -15,7 +16,7 @@ model Usuario {
   nombre          String
   email           String      @unique
   contrasena_hash String
-  rol             String      // "admin" o "normal" (SQLite no soporta enums de forma nativa en Prisma)
+  rol             String      // "admin" o "normal"
   creado_en       DateTime    @default(now())
   ultimo_acceso   DateTime?
   actividades     Actividad[]
@@ -32,7 +33,7 @@ model Actividad {
   estado         String               // "pendiente", "en_proceso", "completado", "fallido"
   fecha_inicio   DateTime             @default(now())
   fecha_fin      DateTime?
-  metadatos      String?              // Guardado como JSON string en SQLite
+  metadatos      String?
   historial      HistorialActividad[]
   resultados     Resultado[]
 

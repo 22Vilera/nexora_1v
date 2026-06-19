@@ -73,7 +73,11 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     console.error("Error en login route handler:", error);
     return NextResponse.json(
-      { error: "Ha ocurrido un error en el servidor." },
+      {
+        error: "Ha ocurrido un error en el servidor.",
+        debug: error?.message,
+        code: error?.code,
+      },
       { status: 500 }
     );
   }
